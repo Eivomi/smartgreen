@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-app: #0a1f0d;
+    --bg-card: #122917;
+    --bg-card2: #162e1a;
+    --bg-surface: #1a3a1f;
+    --border: rgba(60, 160, 72, 0.18);
+    --border-active: rgba(60, 160, 72, 0.42);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-green-950 text-green-50 font-sans antialiased;
+    background-color: var(--bg-app);
+  }
+
+  * { @apply border-0; }
+  *:focus-visible:not(select) {
+    @apply outline-none ring-2 ring-green-400 ring-offset-2 ring-offset-green-950;
+  }
+
+  select:focus,
+  select:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    @apply rounded-2xl p-5;
+  }
+
+  .card-surface {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    @apply rounded-xl;
+  }
+
+  .btn-primary {
+    @apply bg-green-600 hover:bg-green-500 active:bg-green-700
+      text-white font-medium rounded-xl px-5 py-2.5 text-sm
+      transition-all duration-150 flex items-center gap-2 cursor-pointer;
+  }
+
+  .btn-ghost {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    @apply text-green-200 font-medium rounded-xl px-5 py-2.5 text-sm
+      hover:border-green-600 transition-all duration-150 flex items-center gap-2 cursor-pointer;
+  }
+
+  .btn-danger {
+    @apply bg-red-900/30 hover:bg-red-900/50 border border-red-800/40
+      text-red-400 font-medium rounded-xl px-5 py-2.5 text-sm
+      transition-all duration-150 flex items-center gap-2 cursor-pointer;
+  }
+
+  .input {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    @apply text-green-100 rounded-xl px-4 py-2.5 text-sm w-full
+      focus:border-green-500 focus:outline-none transition-colors
+      placeholder:text-green-700;
+  }
+
+  .label {
+    @apply text-green-600 text-xs uppercase tracking-widest font-medium mb-2 block;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-green-400/15 text-green-300;
+  }
+
+  .badge-orange {
+    @apply badge bg-orange-400/15 text-orange-300;
+  }
+
+  .badge-red {
+    @apply badge bg-red-400/15 text-red-400;
+  }
+
+  .badge-gray {
+    @apply badge bg-green-900/50 text-green-600;
+  }
+
+  .section-title {
+    @apply text-xs uppercase tracking-widest text-green-700 font-medium mb-4;
+  }
+
+  .toggle-track {
+    @apply relative inline-flex h-6 w-11 cursor-pointer rounded-full
+      transition-colors duration-200 ease-in-out;
+  }
+
+  .toggle-thumb {
+    @apply pointer-events-none absolute left-0.5 top-0.5 h-5 w-5 rounded-full
+      bg-white shadow transition-transform duration-200 ease-in-out;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium
+      text-green-600 hover:text-green-200 hover:bg-green-900/40 transition-all duration-150;
+  }
+
+  .sidebar-link.active {
+    @apply bg-green-800/40 text-green-300;
+    border: 1px solid var(--border-active);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #1a3a1f transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #1a3a1f; border-radius: 2px; }
+}
+
+@layer utilities {
+  .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+  .animate-slide-up { animation: slideUp 0.3s ease-out; }
+  .bg-app { background: var(--bg-app); }
+  .bg-card { background: var(--bg-card); }
+  .bg-card2 { background: var(--bg-card2); }
+  .bg-surface { background: var(--bg-surface); }
+  .border-subtle { border-color: var(--border); }
+  .border-active { border-color: var(--border-active); }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
